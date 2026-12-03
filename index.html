@@ -5,6 +5,12 @@
 <title>Mapa Astral — Calendarium</title>
 <meta name="description" content="Mapa astral interativo com posições planetárias, dignidades, aspectos, estrelas fixas e horas planetárias.">
 <meta name="theme-color" content="#0a0e14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="astral.css"><link rel="stylesheet" href="calendarium.css"><link rel="stylesheet" href="coelum.css"><link rel="stylesheet" href="mansoes.css"><link rel="stylesheet" href="responsivo.css">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html{background:#0a0e14;scroll-behavior:smooth}body{margin:0;background:#0a0e14;color:#c8d8ea;font-family:Inter,system-ui,sans-serif}
@@ -27,7 +33,9 @@
 @media(max-width:640px){#ouranosView{padding:16px 10px 45px!important}.mapa-top{margin-bottom:10px}#ouranosView .ou-astro-list{grid-template-columns:1fr}}
 </style>
 </head><body>
-<header class="mapa-top"><img class="mapa-mark" src="assets/img/monograma-dourado-1x-50px.png" alt=""><div><div class="mapa-brand">Astra - Mapa Astral derivado do Calendarium</div><small>Cosmologia, astrologia tradicional e observação celeste</small></div></header>
+<header class="mapa-top"><img class="mapa-mark" src="assets/img/monograma-dourado-1x-50px.png" alt=""><div><div class="mapa-brand">Astra - Mapa Astral derivado do Calendarium</div><small>Cosmologia, astrologia tradicional e observação celeste</small></div>
+<button id="installApp" type="button" hidden style="margin-left:auto;border:1px solid #9c8244;border-radius:8px;padding:9px 12px;background:#171c25;color:#ead8ae;font:600 12px Inter, sans-serif;cursor:pointer">Instalar app</button>
+</header>
   <div id="ouranosView">
     <div class="ou-inner">
       <h1>Astra</h1>
@@ -149,5 +157,29 @@ window.addEventListener('load',function(){
   try { Ouranos.activate(); var b=document.querySelector('#ou-mode-group [data-mode="astral"]'); if(b)b.click(); }
   catch(e){console.error('Falha ao iniciar Mapa Astral:',e);}
 });
+</script>
+<script>
+(function(){
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('./service-worker.js').catch(function(e){console.warn('Service worker:',e);}); });
+  }
+  var installButton=document.getElementById('installApp');
+  var installPrompt=null;
+  window.addEventListener('beforeinstallprompt',function(event){
+    event.preventDefault(); installPrompt=event;
+    if(installButton){installButton.hidden=false;}
+  });
+  if(installButton){
+    installButton.addEventListener('click',async function(){
+      if(!installPrompt)return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt=null; installButton.hidden=true;
+    });
+  }
+  window.addEventListener('appinstalled',function(){
+    if(installButton)installButton.hidden=true;
+  });
+})();
 </script>
 </body></html>
