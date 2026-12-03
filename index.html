@@ -1,43 +1,85 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mapa Astral · Calendarium</title>
-<meta name="description" content="Mapa Astral do Calendarium — efemérides, dignidades, aspectos, estrelas fixas, ângulos e casas.">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="calendarium.css"><link rel="stylesheet" href="astral.css"><link rel="stylesheet" href="coelum.css"><link rel="stylesheet" href="mansoes.css"><link rel="manifest" href="manifest.webmanifest">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapa Astral — Calendarium</title>
+<meta name="description" content="Mapa astral interativo com posições planetárias, dignidades, aspectos, estrelas fixas e horas planetárias.">
+<meta name="theme-color" content="#0a0e14">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="astral.css"><link rel="stylesheet" href="calendarium.css"><link rel="stylesheet" href="coelum.css"><link rel="stylesheet" href="mansoes.css"><link rel="stylesheet" href="responsivo.css">
 <style>
-:root{--ou-border:#26364a;--ou-card:#111927;--ou-text:#dce8f5;--ou-muted:#8197aa;--ou-gold:#c9a84c;--ou-primary:#6e96d9}
-body{margin:0;background:#0a0e14;color:var(--ou-text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
-.ma-shell{max-width:980px;margin:0 auto;padding:28px 18px 56px}.ma-header{text-align:center;margin-bottom:20px}.ma-header img{display:block;margin:0 auto 8px}.ma-header .eyebrow{color:var(--ou-muted);letter-spacing:.18em;text-transform:uppercase;font-size:10px}.ma-header h1{font:600 28px Cinzel,serif;color:var(--ou-gold);margin:.2rem 0 .6rem}.ma-header .lede{max-width:760px;margin:auto;color:var(--ou-muted);font-size:13px;line-height:1.65}.ma-sign{text-align:center;margin-top:32px;opacity:.9}.ma-engine{position:absolute;width:1px;height:1px;overflow:hidden;left:-99999px;top:-99999px}.ma-engine #ou-canvas{width:1px;height:1px}.ma-engine #ou-snapshot-banner{display:none}.ma-shell #ou-astral-panel{display:block}
-#ouranosView:not(.astral-on) .ou-astral-only{display:none!important}
+:root{color-scheme:dark}*{box-sizing:border-box}html{background:#0a0e14;scroll-behavior:smooth}body{margin:0;background:#0a0e14;color:#c8d8ea;font-family:Inter,system-ui,sans-serif}
+#ouranosView{display:block!important;min-height:100vh;padding:24px 16px 70px!important}
+#ouranosView .ou-inner{max-width:1120px!important}
+.mapa-top{max-width:1040px;margin:0 auto 18px;display:flex;align-items:center;gap:14px;padding:0 4px 16px;border-bottom:1px solid #1e2d40}
+.mapa-mark{width:42px;height:44px;object-fit:contain}.mapa-brand{font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c9a84c}.mapa-top small{display:block;color:#8197aa;font-size:11px;letter-spacing:.04em;margin-top:4px}
+#ouranosView h1{font-family:'Cinzel','Cormorant Garamond',serif!important;letter-spacing:.07em;color:#ead8ae!important;font-size:clamp(24px,3vw,34px)!important;margin:12px 0 7px!important}
+#ouranosView .subtitle{font-size:13px!important;max-width:660px!important;margin-bottom:22px!important}
+#ou-astral-wrap,#ou-astral-panel{max-width:100%!important;width:100%!important}
+#ou-astral-svg svg{max-height:620px}
+#ouranosView .ou-astral-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important}
+#ouranosView .ou-detail-h h2{font-family:'Cinzel',serif;letter-spacing:.04em;color:#ead8ae}
+#ouranosView .ou-astro-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
+#ouranosView .cl-local{width:100%}#ouranosView .mansoes{width:100%}
+#ouranosView .ou-legend,#ouranosView .ou-catalog{max-width:100%}
+#ouranosView #ou-mode-group{display:none!important}
+#ouranosView.astral-on .ou-astral-only{display:block!important}
+#ouranosView.astral-on .cl-ring-bar{display:flex!important}
+@media(max-width:640px){#ouranosView{padding:16px 10px 45px!important}.mapa-top{margin-bottom:10px}#ouranosView .ou-astro-list{grid-template-columns:1fr}}
 </style>
 </head><body>
-
-<div id="ouranosView">
-  <div class="ma-engine" aria-hidden="true">
-    <canvas id="ou-canvas" width="700" height="560"></canvas>
-    <div id="ou-info-bar"></div><div id="ou-legend"></div>
-    <div id="ou-astral-wrap"><div id="ou-astral-svg"></div></div>
-    <div id="ou-snapshot-banner"><span id="ou-snap-time"></span><button id="ou-snap-btn" type="button">Snapshot</button><button id="ou-clear-snap" type="button">Limpar</button></div>
-    <button id="ou-pause-btn" type="button">Pausar</button><button id="ou-reset-btn" type="button">Reset</button>
-    <input id="ou-zoom" type="range" min="80" max="260" value="155">
-    <div id="ou-mode-group"><button class="ou-pill" data-mode="stars">Estrelas</button><button class="ou-pill active" data-mode="both">Dupla</button><button class="ou-pill" data-mode="rings">Anéis</button><button class="ou-pill" data-mode="astral">Mapa Astral</button></div>
-    <div id="ou-speed-group"><button class="ou-pill active" data-spd="1">1×</button><button class="ou-pill" data-spd="5">5×</button><button class="ou-pill" data-spd="20">20×</button><button class="ou-pill" data-spd="100">100×</button><button class="ou-pill" data-spd="500">500×</button></div>
-    <div id="ou-cat-grid"></div>
-  </div>
-  <main class="ma-shell">
-    <header class="ma-header">
-      <img src="assets/img/monograma-dourado-1x-50px.png" width="47" height="50" alt="">
-      <p class="eyebrow">Calendarium · Urano</p>
-      <h1>Mapa Astral</h1>
-      <p class="lede">Mapa astral completo com posições planetárias, dignidades, aspectos, estrelas fixas, ângulos, casas, Parte da Fortuna e hora planetária.</p>
-    </header>
-    <section id="ou-astral-panel"></section>
-    <footer class="ma-sign"><img src="assets/img/monograma-dourado-1x-50px.png" width="47" height="50" alt=""></footer>
-  </main>
-</div>
-
-<div class="cl-local">
+<header class="mapa-top"><img class="mapa-mark" src="assets/img/monograma-dourado-1x-50px.png" alt=""><div><div class="mapa-brand">Calendarium · Módulo independente</div><small>Cosmologia, astrologia tradicional e observação celeste</small></div></header>
+  <div id="ouranosView">
+    <div class="ou-inner">
+      <h1>Esfera Armilar — Anima Mundi</h1>
+      <p class="subtitle">Cosmologia do Timeu: a esfera das estrelas fixas, o zodíaco e os 7 astros errantes nas suas posições astronômicas reais.</p>
+      <div id="ou-canvas-wrap"><canvas id="ou-canvas" width="700" height="560"></canvas></div>
+      <div class="cl-ring-bar ou-astral-only" role="group" aria-label="Anel das constelações">
+        <label class="cl-chk"><input type="checkbox" id="clAnel" checked> Anel das constelações</label>
+        <div class="ou-pills" id="clAnelVista" role="group" aria-label="Como desenhar as constelações">
+          <button type="button" class="ou-pill active" data-v="simbolos" aria-pressed="true"><span aria-hidden="true">✦</span> Símbolos</button>
+          <button type="button" class="ou-pill" data-v="diagramas" aria-pressed="false"><span aria-hidden="true">☆</span> Diagramas</button>
+        </div>
+        <div class="ou-pills" id="clAnelModo" role="group" aria-label="Quais constelações">
+          <button type="button" class="ou-pill active" data-m="35" aria-pressed="true">35 da aba Estrelas</button>
+          <button type="button" class="ou-pill" data-m="88" aria-pressed="false">Todas as 88</button>
+        </div>
+      </div>
+      <div id="ou-astral-wrap"><div id="ou-astral-svg"></div></div>
+      <div id="ou-info-bar">✨ Passe o mouse sobre a esfera para explorar</div>
+      <div class="ou-controls">
+        <div class="ou-pills" id="ou-mode-group" role="group" aria-label="Modo de visualização">
+          <button class="ou-pill" data-mode="stars"><span aria-hidden="true">★</span> Estrelas</button>
+          <button class="ou-pill active" data-mode="both"><span aria-hidden="true">◉</span> Dupla</button>
+          <button class="ou-pill" data-mode="rings"><span aria-hidden="true">○</span> Anéis</button>
+          <button class="ou-pill" data-mode="timeu"><span aria-hidden="true">◎</span> Timeu</button>
+          <button class="ou-pill" data-mode="astral"><span aria-hidden="true">✦</span> Mapa Astral</button>
+        </div>
+        <div id="ou-snapshot-banner" class="ou-sky-only" role="status">
+          <span>📌 Céu congelado em:</span>
+          <span class="snap-time" id="ou-snap-time"></span>
+          <button id="ou-clear-snap" type="button"><span aria-hidden="true">✕</span> Liberar</button>
+        </div>
+        <div class="ou-zoom-row ou-sky-only"><label for="ou-zoom">Zoom</label><input type="range" id="ou-zoom" aria-label="Zoom da esfera armilar" min="80" max="500" value="155" /></div>
+        <div class="ou-row ou-sky-only">
+          <button class="ou-btn" id="ou-pause-btn">⏸ Pausar</button>
+          <button class="ou-btn" id="ou-snap-btn">📌 Posição Atual</button>
+          <button class="ou-btn" id="ou-reset-btn"><span aria-hidden="true">↺</span> Resetar</button>
+        </div>
+        <div class="ou-zoom-row ou-sky-only">
+          <span class="ou-speed-label">Velocidade:</span>
+          <div class="ou-pills" id="ou-speed-group" role="group" aria-label="Velocidade da simulação">
+            <button class="ou-pill active" data-spd="1">1×</button>
+            <button class="ou-pill" data-spd="5">5×</button>
+            <button class="ou-pill" data-spd="20">20×</button>
+            <button class="ou-pill" data-spd="100">100×</button>
+            <button class="ou-pill" data-spd="500">500×</button>
+          </div>
+        </div>
+      </div>
+      <div id="ou-astral-panel">
+        <div class="ou-row"><button class="ou-btn" id="ou-loc-btn"><span aria-hidden="true">📍</span> Atualizar localização</button></div>
+        <div class="ou-astral-grid" id="ou-astral-grid"></div>
+        <div class="cl-local">
           <details class="cl-box" id="clLocalBox">
             <summary>📍 Local e fuso do mapa</summary>
             <div class="cl-body">
@@ -73,17 +115,39 @@ body{margin:0;background:#0a0e14;color:var(--ou-text);font-family:Inter,system-u
             </div>
           </details>
         </div>
+        <section class="mansoes" id="astralMansoes" aria-labelledby="astralMansoesH">
+          <h2 id="astralMansoesH">Mansões Lunares</h2>
+          <p class="mans-lede">A mansão ocupada pela Lua no instante do mapa. Acompanha o controle do tempo: ao avançar ou recuar o céu, a mansão muda junto.</p>
+          <div class="mans-host"></div>
+        </section>
+      </div>
+      <div class="ou-legend" id="ou-legend"></div>
+      <p class="ou-credit ou-astral-only">Símbolos das constelações: <a href="https://www.suberic.net/~dmm/astro/constellations.html" target="_blank" rel="noopener">Denis Moskowitz</a> (suberic.net)</p>
+      <details class="ou-catalog" id="ou-catalog" open>
+        <summary>Catálogo de símbolos das constelações</summary>
+        <div class="ou-cat-grid" id="ou-cat-grid"></div>
+        <p class="ou-credit">88 constelações · símbolos caligráficos de <a href="https://www.suberic.net/~dmm/astro/constellations.html" target="_blank" rel="noopener">Denis Moskowitz</a> (suberic.net)</p>
+      </details>
+      <div class="aba-assinatura" aria-hidden="true"><img src="assets/img/monograma-dourado-1x-50px.png" alt="" width="47" height="50"></div>
+    </div>
+  </div>
 <script src="coelum-tz.js"></script>
-<script src="redimensionar.js"></script>
 <script src="ouranos-data.js"></script>
 <script src="ouranos-calc.js"></script>
+<script src="coelum-constelacoes.js"></script>
 <script src="mansoes-dados.js"></script>
-<script src="ouranos.js"></script>
 <script src="mansoes-lunares.js"></script>
-<script src="coelum-mapa.js"></script>
-<script src="coelum-local.js"></script>
+<script src="ouranos.js"></script>
 <script src="astral-calc.js"></script>
 <script src="astral-vista.js"></script>
 <script src="astral.js"></script>
-<script>document.addEventListener('DOMContentLoaded',function(){try{Ouranos.activate();var b=document.querySelector('#ou-mode-group [data-mode="astral"]');if(b)b.click();}catch(e){console.error(e);}});</script>
+<script src="coelum-mapa.js"></script>
+<script src="coelum-local.js"></script>
+<script src="compartilhar-mapa.js"></script>
+<script>
+window.addEventListener('load',function(){
+  try { Ouranos.activate(); var b=document.querySelector('#ou-mode-group [data-mode="astral"]'); if(b)b.click(); }
+  catch(e){console.error('Falha ao iniciar Mapa Astral:',e);}
+});
+</script>
 </body></html>

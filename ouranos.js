@@ -313,7 +313,7 @@ function animLoop(){
   if(legendFrame%20===0){updateNowSection();if(!state.hovering)infoBar.textContent=defaultInfo();}
 }
 
-function setMode(m){state.viewMode=m;tzSync();if(m==='astral'&&window.CoelumLocal){try{CoelumLocal.sincronizar();}catch(e){}}document.querySelectorAll('#ou-mode-group .ou-pill').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});document.getElementById('ouranosView').classList.toggle('astral-on',m==='astral');buildLegend();if(m==='astral'){astralHover=false;requestLocation();renderAstral(true);}else{infoBar.textContent=defaultInfo();if(started)ajustaCanvas();}}
+function setMode(m){state.viewMode=m;tzSync();if(m==='astral'&&window.CoelumLocal){try{CoelumLocal.sincronizar();}catch(e){}}document.querySelectorAll('#ou-mode-group .ou-pill').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});document.getElementById('ouranosView').classList.toggle('astral-on',m==='astral');buildLegend();if(m==='astral'){astralHover=false;renderAstral(true);}else{infoBar.textContent=defaultInfo();if(started)ajustaCanvas();}}
 function setSpeed(v){state.simSpeed=v;document.querySelectorAll('#ou-speed-group .ou-pill').forEach(b=>{const on=+b.dataset.spd===v;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});}
 function togglePause(){state.autoRotate=!state.autoRotate;pauseBtn.textContent=state.autoRotate?'⏸ Pausar':'▶ Retomar';}
 function takeSnapshot(){

@@ -1,0 +1,95 @@
+/* ================================================================
+   RESPONSIVIDADE REVISADA — Mapa Astral independente
+   Layout fluido inspirado no comportamento adaptável do Calendarium.
+   ================================================================ */
+:root { color-scheme: dark; }
+html { width: 100%; min-width: 320px; overflow-x: clip; }
+body { width: 100%; min-width: 320px; overflow-x: clip; }
+#ouranosView {
+  width: 100%; min-width: 0;
+  padding: clamp(14px, 3vw, 34px) clamp(12px, 3.2vw, 28px) calc(56px + env(safe-area-inset-bottom, 0px)) !important;
+  overflow-x: clip;
+}
+#ouranosView .ou-inner { width: min(100%, 1120px) !important; max-width: 1120px !important; min-width: 0; align-items: stretch !important; }
+.mapa-top { width: min(100%, 1120px); min-width: 0; margin: 0 auto clamp(14px, 2.4vw, 24px); padding: 0 4px 14px; }
+.mapa-top > div { min-width: 0; }
+.mapa-brand, .mapa-top small { overflow-wrap: anywhere; }
+#ouranosView h1 { text-wrap: balance; line-height: 1.15 !important; }
+#ouranosView .subtitle { width: min(100%, 720px); margin-left: auto !important; margin-right: auto !important; line-height: 1.65 !important; text-wrap: pretty; }
+#ou-astral-wrap, #ou-astral-panel, #ou-canvas-wrap, #ouranosView .ou-controls, #ouranosView .ou-legend, #ouranosView .ou-catalog, #ouranosView .cl-local, #ouranosView .mansoes { width: 100% !important; max-width: 100% !important; min-width: 0; }
+#ou-astral-wrap { margin-inline: auto; }
+#ou-astral-svg { width: 100%; min-width: 0; }
+#ou-astral-svg svg { display: block; width: 100% !important; max-width: 100%; height: auto !important; max-height: none !important; }
+#ouranosView .ou-astral-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)) !important; align-items: stretch; }
+#ouranosView .ou-astro-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)) !important; align-items: start; }
+#ouranosView .ou-astro, #ouranosView .ou-ai, #ouranosView .cl-box, #ouranosView .mans-now { min-width: 0; }
+#ouranosView .ou-rows dd, #ouranosView .ou-note, #ouranosView .ou-astro-pos, #ouranosView .cl-readout { min-width: 0; overflow-wrap: anywhere; }
+#ouranosView .ou-controls { gap: .75rem; }
+#ouranosView .ou-controls > *, #ouranosView .ou-row, #ouranosView .ou-zoom-row { min-width: 0; max-width: 100%; }
+#ouranosView .ou-pills { max-width: 100%; flex-wrap: wrap; }
+#ouranosView button, #ouranosView select, #ouranosView input { max-width: 100%; }
+#ouranosView .cl-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#ouranosView .cl-two > div { min-width: 0; }
+#ouranosView .cl-local select, #ouranosView .cl-local input[type=text] { min-width: 0; }
+#ouranosView .cl-row { align-items: stretch; }
+#ouranosView .cl-btn { white-space: normal; overflow-wrap: anywhere; }
+#ouranosView .cl-mapa-wrap, #ouranosView #clMapa { max-width: 100%; }
+#ouranosView .ou-time-box { min-width: 0; }
+#ouranosView .ou-time-box .ou-row, #ouranosView .ou-time-box .ou-pills { flex-wrap: wrap; }
+#ouranosView table.ou-tab { display: block; max-width: 100%; overflow-x: auto; }
+#ouranosView .mans-ol, #ouranosView .mans-item, #ouranosView .mans-item > summary { min-width: 0; }
+#ouranosView .mans-item > summary { overflow-wrap: anywhere; }
+#ouranosView .ou-cat-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+@media (min-width: 720px) {
+  #ouranosView { padding-top: 30px !important; }
+  #ouranosView .ou-astro-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #ouranosView .ou-astral-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  #ou-astral-wrap { max-width: min(100%, 820px) !important; }
+}
+@media (min-width: 1100px) {
+  #ouranosView .ou-astro-list { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  #ouranosView .ou-astral-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 719px) {
+  .mapa-top { gap: 10px; }
+  .mapa-mark { width: 36px; height: 38px; flex: 0 0 auto; }
+  .mapa-brand { font-size: 10px; letter-spacing: .13em; }
+  .mapa-top small { font-size: 10px; line-height: 1.4; }
+  #ouranosView h1 { font-size: clamp(21px, 6vw, 29px) !important; }
+  #ouranosView .subtitle { font-size: 12px !important; margin-bottom: 16px !important; }
+  #ouranosView .ou-astro-list { grid-template-columns: minmax(0, 1fr) !important; }
+  #ouranosView .ou-time-box .ou-row, #ouranosView .ou-time-box .ou-pills { justify-content: center; }
+  #ouranosView .ou-time-box .ou-btn, #ouranosView .ou-time-box .ou-pill { min-height: 38px; }
+  #ouranosView .ou-time-box .ou-row > * { flex: 1 1 auto; }
+  #ouranosView .cl-ring-bar { align-items: stretch; flex-direction: column; gap: 8px; }
+  #ouranosView .cl-ring-bar > * { max-width: 100%; }
+  #ouranosView .cl-ring-bar .ou-pills { justify-content: center; }
+  #ouranosView .ou-row { flex-wrap: wrap; }
+  #ouranosView .ou-btn, #ouranosView .cl-btn { min-height: 38px; }
+  #ouranosView .ou-zoom-row { flex-wrap: wrap; }
+  #ouranosView .ou-zoom-row input[type=range] { flex: 1 1 120px; }
+  #ouranosView .ou-speed-label { flex: 0 0 auto; }
+  #ouranosView .cl-two { grid-template-columns: minmax(0, 1fr); }
+  #ouranosView .cl-row .cl-btn { flex: 1 1 140px; }
+  #ouranosView .ou-rows > div { grid-template-columns: minmax(82px, 30%) minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  #ouranosView { padding-inline: 10px !important; }
+  .mapa-top { padding-inline: 0; }
+  #ouranosView .ou-pill { padding: .42rem .55rem; font-size: .68rem; }
+  #ouranosView .ou-btn { padding: .45rem .65rem; font-size: .68rem; }
+  #ouranosView .ou-astro { padding: .65rem; }
+  #ouranosView .ou-astro-pos { margin-left: 0; }
+  #ouranosView .ou-rows > div { grid-template-columns: minmax(0, 1fr); gap: .08rem; }
+  #ouranosView .cl-body { padding-inline: 10px; }
+  #ouranosView .mans-now { padding: 12px; }
+  #ouranosView .mans-head { align-items: flex-start; }
+  #ouranosView .ou-cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 350px) {
+  #ouranosView .ou-time-box .ou-row > * { flex-basis: 100%; }
+  #ouranosView .ou-pill { font-size: .62rem; padding-inline: .42rem; }
+  #ouranosView .ou-astro-name { font-size: .75rem; }
+  #ouranosView .ou-astro-pos { font-size: .65rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
