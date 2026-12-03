@@ -1,85 +1,140 @@
 /* ================================================================
-   RESPONSIVIDADE REVISADA — Mapa Astral independente
-   Layout fluido inspirado no comportamento adaptável do Calendarium.
+   MAPA ASTRAL — layout responsivo
+   Referência: conteúdo centralizado em coluna compacta, com largura
+   controlada no desktop e aproveitamento integral da tela no celular.
    ================================================================ */
 :root { color-scheme: dark; }
-html { width: 100%; min-width: 320px; overflow-x: clip; }
-body { width: 100%; min-width: 320px; overflow-x: clip; }
-#ouranosView {
-  width: 100%; min-width: 0;
-  padding: clamp(14px, 3vw, 34px) clamp(12px, 3.2vw, 28px) calc(56px + env(safe-area-inset-bottom, 0px)) !important;
+html, body {
+  width: 100%; min-width: 320px; margin: 0;
   overflow-x: clip;
 }
-#ouranosView .ou-inner { width: min(100%, 1120px) !important; max-width: 1120px !important; min-width: 0; align-items: stretch !important; }
-.mapa-top { width: min(100%, 1120px); min-width: 0; margin: 0 auto clamp(14px, 2.4vw, 24px); padding: 0 4px 14px; }
+body { min-height: 100vh; }
+
+/* Coluna central: mantém o mesmo ritmo visual em monitores largos. */
+.mapa-top {
+  width: min(100% - 32px, 640px) !important;
+  max-width: 640px !important;
+  margin: 0 auto 18px !important;
+  padding: 0 4px 14px !important;
+  box-sizing: border-box;
+}
 .mapa-top > div { min-width: 0; }
 .mapa-brand, .mapa-top small { overflow-wrap: anywhere; }
-#ouranosView h1 { text-wrap: balance; line-height: 1.15 !important; }
-#ouranosView .subtitle { width: min(100%, 720px); margin-left: auto !important; margin-right: auto !important; line-height: 1.65 !important; text-wrap: pretty; }
-#ou-astral-wrap, #ou-astral-panel, #ou-canvas-wrap, #ouranosView .ou-controls, #ouranosView .ou-legend, #ouranosView .ou-catalog, #ouranosView .cl-local, #ouranosView .mansoes { width: 100% !important; max-width: 100% !important; min-width: 0; }
-#ou-astral-wrap { margin-inline: auto; }
-#ou-astral-svg { width: 100%; min-width: 0; }
-#ou-astral-svg svg { display: block; width: 100% !important; max-width: 100%; height: auto !important; max-height: none !important; }
-#ouranosView .ou-astral-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)) !important; align-items: stretch; }
-#ouranosView .ou-astro-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)) !important; align-items: start; }
-#ouranosView .ou-astro, #ouranosView .ou-ai, #ouranosView .cl-box, #ouranosView .mans-now { min-width: 0; }
-#ouranosView .ou-rows dd, #ouranosView .ou-note, #ouranosView .ou-astro-pos, #ouranosView .cl-readout { min-width: 0; overflow-wrap: anywhere; }
+
+#ouranosView {
+  width: 100%; min-width: 0;
+  padding: 24px 16px calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+#ouranosView .ou-inner {
+  width: min(100%, 640px) !important;
+  max-width: 640px !important;
+  min-width: 0;
+  margin-inline: auto;
+  align-items: stretch !important;
+}
+#ouranosView h1 {
+  max-width: 100%;
+  text-wrap: balance;
+  line-height: 1.2 !important;
+}
+#ouranosView .subtitle {
+  width: min(100%, 580px);
+  margin-inline: auto !important;
+  line-height: 1.65 !important;
+  text-wrap: pretty;
+}
+
+/* Carta e painéis sempre respeitam a coluna, sem impor largura mínima. */
+#ou-canvas-wrap, #ou-astral-wrap, #ou-astral-panel,
+#ou-canvas, #ou-astral-svg, #ouranosView .ou-controls,
+#ouranosView .ou-legend, #ouranosView .ou-catalog,
+#ouranosView .cl-local, #ouranosView .mansoes {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+}
+#ou-canvas, #ou-astral-svg svg {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+#ou-astral-svg svg { max-height: none !important; }
+
+/* Resumos em cartões: quatro colunas no desktop, duas em telas menores. */
+#ouranosView .ou-astral-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px;
+  align-items: stretch;
+}
+#ouranosView .ou-astro-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 10px;
+}
+#ouranosView .ou-astro, #ouranosView .ou-ai,
+#ouranosView .cl-box, #ouranosView .mans-now,
+#ouranosView .ou-time-box { min-width: 0; }
+#ouranosView .ou-rows dd, #ouranosView .ou-note,
+#ouranosView .ou-astro-pos, #ouranosView .cl-readout {
+  min-width: 0; overflow-wrap: anywhere;
+}
+
+/* Controles alinhados e com quebra natural quando necessário. */
 #ouranosView .ou-controls { gap: .75rem; }
-#ouranosView .ou-controls > *, #ouranosView .ou-row, #ouranosView .ou-zoom-row { min-width: 0; max-width: 100%; }
-#ouranosView .ou-pills { max-width: 100%; flex-wrap: wrap; }
-#ouranosView button, #ouranosView select, #ouranosView input { max-width: 100%; }
+#ouranosView .ou-controls > *, #ouranosView .ou-row,
+#ouranosView .ou-zoom-row { min-width: 0; max-width: 100%; }
+#ouranosView .ou-row, #ouranosView .ou-pills,
+#ouranosView .ou-zoom-row { flex-wrap: wrap; }
+#ouranosView button, #ouranosView select, #ouranosView input,
+#ouranosView .cl-btn { max-width: 100%; }
+#ouranosView .ou-time-box .ou-row,
+#ouranosView .ou-time-box .ou-pills { flex-wrap: wrap; }
 #ouranosView .cl-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #ouranosView .cl-two > div { min-width: 0; }
-#ouranosView .cl-local select, #ouranosView .cl-local input[type=text] { min-width: 0; }
+#ouranosView .cl-local select,
+#ouranosView .cl-local input[type=text] { min-width: 0; max-width: 100%; }
 #ouranosView .cl-row { align-items: stretch; }
 #ouranosView .cl-btn { white-space: normal; overflow-wrap: anywhere; }
 #ouranosView .cl-mapa-wrap, #ouranosView #clMapa { max-width: 100%; }
-#ouranosView .ou-time-box { min-width: 0; }
-#ouranosView .ou-time-box .ou-row, #ouranosView .ou-time-box .ou-pills { flex-wrap: wrap; }
 #ouranosView table.ou-tab { display: block; max-width: 100%; overflow-x: auto; }
-#ouranosView .mans-ol, #ouranosView .mans-item, #ouranosView .mans-item > summary { min-width: 0; }
+#ouranosView .mans-ol, #ouranosView .mans-item,
+#ouranosView .mans-item > summary { min-width: 0; }
 #ouranosView .mans-item > summary { overflow-wrap: anywhere; }
 #ouranosView .ou-cat-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
-@media (min-width: 720px) {
-  #ouranosView { padding-top: 30px !important; }
-  #ouranosView .ou-astro-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  #ouranosView .ou-astral-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  #ou-astral-wrap { max-width: min(100%, 820px) !important; }
-}
-@media (min-width: 1100px) {
-  #ouranosView .ou-astro-list { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  #ouranosView .ou-astral-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-}
-@media (max-width: 719px) {
-  .mapa-top { gap: 10px; }
-  .mapa-mark { width: 36px; height: 38px; flex: 0 0 auto; }
-  .mapa-brand { font-size: 10px; letter-spacing: .13em; }
-  .mapa-top small { font-size: 10px; line-height: 1.4; }
-  #ouranosView h1 { font-size: clamp(21px, 6vw, 29px) !important; }
+
+@media (max-width: 720px) {
+  #ouranosView { padding: 18px 14px calc(64px + env(safe-area-inset-bottom, 0px)) !important; }
+  .mapa-top { width: calc(100% - 28px) !important; margin-bottom: 12px !important; }
+  #ouranosView h1 { font-size: clamp(21px, 5vw, 29px) !important; }
   #ouranosView .subtitle { font-size: 12px !important; margin-bottom: 16px !important; }
-  #ouranosView .ou-astro-list { grid-template-columns: minmax(0, 1fr) !important; }
-  #ouranosView .ou-time-box .ou-row, #ouranosView .ou-time-box .ou-pills { justify-content: center; }
-  #ouranosView .ou-time-box .ou-btn, #ouranosView .ou-time-box .ou-pill { min-height: 38px; }
+  #ouranosView .ou-astral-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #ouranosView .ou-time-box .ou-row,
+  #ouranosView .ou-time-box .ou-pills { justify-content: center; }
+  #ouranosView .ou-time-box .ou-btn,
+  #ouranosView .ou-time-box .ou-pill,
+  #ouranosView .ou-btn, #ouranosView .cl-btn { min-height: 38px; }
   #ouranosView .ou-time-box .ou-row > * { flex: 1 1 auto; }
   #ouranosView .cl-ring-bar { align-items: stretch; flex-direction: column; gap: 8px; }
   #ouranosView .cl-ring-bar > * { max-width: 100%; }
   #ouranosView .cl-ring-bar .ou-pills { justify-content: center; }
-  #ouranosView .ou-row { flex-wrap: wrap; }
-  #ouranosView .ou-btn, #ouranosView .cl-btn { min-height: 38px; }
-  #ouranosView .ou-zoom-row { flex-wrap: wrap; }
   #ouranosView .ou-zoom-row input[type=range] { flex: 1 1 120px; }
-  #ouranosView .ou-speed-label { flex: 0 0 auto; }
-  #ouranosView .cl-two { grid-template-columns: minmax(0, 1fr); }
   #ouranosView .cl-row .cl-btn { flex: 1 1 140px; }
-  #ouranosView .ou-rows > div { grid-template-columns: minmax(82px, 30%) minmax(0, 1fr); }
 }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   #ouranosView { padding-inline: 10px !important; }
-  .mapa-top { padding-inline: 0; }
+  .mapa-top { width: calc(100% - 20px) !important; padding-inline: 0 !important; }
+  .mapa-mark { width: 36px; height: 38px; flex: 0 0 auto; }
+  .mapa-brand { font-size: 10px; letter-spacing: .13em; }
+  .mapa-top small { font-size: 10px; line-height: 1.4; }
+  #ouranosView .ou-astral-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px; }
   #ouranosView .ou-pill { padding: .42rem .55rem; font-size: .68rem; }
   #ouranosView .ou-btn { padding: .45rem .65rem; font-size: .68rem; }
   #ouranosView .ou-astro { padding: .65rem; }
   #ouranosView .ou-astro-pos { margin-left: 0; }
+  #ouranosView .cl-two { grid-template-columns: minmax(0, 1fr); }
   #ouranosView .ou-rows > div { grid-template-columns: minmax(0, 1fr); gap: .08rem; }
   #ouranosView .cl-body { padding-inline: 10px; }
   #ouranosView .mans-now { padding: 12px; }
@@ -92,4 +147,6 @@ body { width: 100%; min-width: 320px; overflow-x: clip; }
   #ouranosView .ou-astro-name { font-size: .75rem; }
   #ouranosView .ou-astro-pos { font-size: .65rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
