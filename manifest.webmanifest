@@ -1,0 +1,9 @@
+{
+  "name": "Mapa Astral · Calendarium",
+  "short_name": "Mapa Astral",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "lang": "pt-BR",
+  "theme_color": "#0a0e14",
+  "background_color": "#0a0e14"
+}

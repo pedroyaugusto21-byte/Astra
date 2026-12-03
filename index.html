@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mapa Astral · Calendarium</title>
+<meta name="description" content="Mapa Astral do Calendarium — efemérides, dignidades, aspectos, estrelas fixas, ângulos e casas.">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="calendarium.css"><link rel="stylesheet" href="astral.css"><link rel="stylesheet" href="coelum.css"><link rel="stylesheet" href="mansoes.css"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--ou-border:#26364a;--ou-card:#111927;--ou-text:#dce8f5;--ou-muted:#8197aa;--ou-gold:#c9a84c;--ou-primary:#6e96d9}
+body{margin:0;background:#0a0e14;color:var(--ou-text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.ma-shell{max-width:980px;margin:0 auto;padding:28px 18px 56px}.ma-header{text-align:center;margin-bottom:20px}.ma-header img{display:block;margin:0 auto 8px}.ma-header .eyebrow{color:var(--ou-muted);letter-spacing:.18em;text-transform:uppercase;font-size:10px}.ma-header h1{font:600 28px Cinzel,serif;color:var(--ou-gold);margin:.2rem 0 .6rem}.ma-header .lede{max-width:760px;margin:auto;color:var(--ou-muted);font-size:13px;line-height:1.65}.ma-sign{text-align:center;margin-top:32px;opacity:.9}.ma-engine{position:absolute;width:1px;height:1px;overflow:hidden;left:-99999px;top:-99999px}.ma-engine #ou-canvas{width:1px;height:1px}.ma-engine #ou-snapshot-banner{display:none}.ma-shell #ou-astral-panel{display:block}
+#ouranosView:not(.astral-on) .ou-astral-only{display:none!important}
+</style>
+</head><body>
+
+<div id="ouranosView">
+  <div class="ma-engine" aria-hidden="true">
+    <canvas id="ou-canvas" width="700" height="560"></canvas>
+    <div id="ou-info-bar"></div><div id="ou-legend"></div>
+    <div id="ou-astral-wrap"><div id="ou-astral-svg"></div></div>
+    <div id="ou-snapshot-banner"><span id="ou-snap-time"></span><button id="ou-snap-btn" type="button">Snapshot</button><button id="ou-clear-snap" type="button">Limpar</button></div>
+    <button id="ou-pause-btn" type="button">Pausar</button><button id="ou-reset-btn" type="button">Reset</button>
+    <input id="ou-zoom" type="range" min="80" max="260" value="155">
+    <div id="ou-mode-group"><button class="ou-pill" data-mode="stars">Estrelas</button><button class="ou-pill active" data-mode="both">Dupla</button><button class="ou-pill" data-mode="rings">Anéis</button><button class="ou-pill" data-mode="astral">Mapa Astral</button></div>
+    <div id="ou-speed-group"><button class="ou-pill active" data-spd="1">1×</button><button class="ou-pill" data-spd="5">5×</button><button class="ou-pill" data-spd="20">20×</button><button class="ou-pill" data-spd="100">100×</button><button class="ou-pill" data-spd="500">500×</button></div>
+    <div id="ou-cat-grid"></div>
+  </div>
+  <main class="ma-shell">
+    <header class="ma-header">
+      <img src="assets/img/monograma-dourado-1x-50px.png" width="47" height="50" alt="">
+      <p class="eyebrow">Calendarium · Urano</p>
+      <h1>Mapa Astral</h1>
+      <p class="lede">Mapa astral completo com posições planetárias, dignidades, aspectos, estrelas fixas, ângulos, casas, Parte da Fortuna e hora planetária.</p>
+    </header>
+    <section id="ou-astral-panel"></section>
+    <footer class="ma-sign"><img src="assets/img/monograma-dourado-1x-50px.png" width="47" height="50" alt=""></footer>
+  </main>
+</div>
+
+<div class="cl-local">
+          <details class="cl-box" id="clLocalBox">
+            <summary>📍 Local e fuso do mapa</summary>
+            <div class="cl-body">
+              <p class="cl-hint">Simula outro lugar só para o Mapa Astral. A Liturgia, o Diário e a Lunar continuam com o local e a hora do aparelho.</p>
+              <label class="cl-lab" for="clCidade">Cidade</label>
+              <select id="clCidade"></select>
+              <div class="cl-two">
+                <div><label class="cl-lab" for="clLat">Latitude (−90 a 90)</label><input id="clLat" type="text" inputmode="decimal" autocomplete="off" placeholder="−23,55"></div>
+                <div><label class="cl-lab" for="clLon">Longitude (−180 a 180)</label><input id="clLon" type="text" inputmode="decimal" autocomplete="off" placeholder="−46,63"></div>
+              </div>
+              <p class="cl-hint">Norte e Leste são positivos; Sul e Oeste, negativos.</p>
+              <div class="cl-row">
+                <button type="button" class="cl-btn cl-primary" id="clAplicar">Aplicar coordenadas</button>
+                <button type="button" class="cl-btn" id="clGps"><span aria-hidden="true">📡</span> Meu GPS</button>
+                <button type="button" class="cl-btn" id="clNenhuma">Sem localização</button>
+              </div>
+              <div class="cl-mapa-wrap">
+                <svg id="clMapa" viewBox="0 0 360 180" role="img" aria-label="Mapa-múndi: clique para escolher a localização" tabindex="0"></svg>
+                <p class="cl-hint">Clique no mapa para escolher o ponto. Setas movem o ponto 1° (Shift: 10°).</p>
+              </div>
+              <label class="cl-lab" for="clFuso">Fuso horário (hora civil)</label>
+              <select id="clFuso"></select>
+              <div class="cl-readout" id="clLeitura" role="status" aria-live="polite"></div>
+              <p class="cl-sub">Tempo</p>
+              <div class="cl-row">
+                <button type="button" class="cl-btn" id="clAgora"><span aria-hidden="true">🕐</span> Agora</button>
+                <button type="button" class="cl-btn" data-ev="solsticio-jun">Solstício jun</button>
+                <button type="button" class="cl-btn" data-ev="solsticio-dez">Solstício dez</button>
+                <button type="button" class="cl-btn" data-ev="equinocio-mar">Equinócio mar</button>
+                <button type="button" class="cl-btn" data-ev="equinocio-set">Equinócio set</button>
+              </div>
+              <p class="cl-hint">Os atalhos vão ao meio-dia local do dia 20/21 do ano do mapa. O controle de tempo do Mapa Astral continua valendo.</p>
+            </div>
+          </details>
+        </div>
+<script src="coelum-tz.js"></script>
+<script src="redimensionar.js"></script>
+<script src="ouranos-data.js"></script>
+<script src="ouranos-calc.js"></script>
+<script src="mansoes-dados.js"></script>
+<script src="ouranos.js"></script>
+<script src="mansoes-lunares.js"></script>
+<script src="coelum-mapa.js"></script>
+<script src="coelum-local.js"></script>
+<script src="astral-calc.js"></script>
+<script src="astral-vista.js"></script>
+<script src="astral.js"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){try{Ouranos.activate();var b=document.querySelector('#ou-mode-group [data-mode="astral"]');if(b)b.click();}catch(e){console.error(e);}});</script>
+</body></html>

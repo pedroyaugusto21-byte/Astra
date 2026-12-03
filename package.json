@@ -1,0 +1,8 @@
+{
+  "name": "mapa-astral-calendarium",
+  "version": "8.1.2",
+  "private": true,
+  "scripts": {
+    "test": "node tests/teste-sintaxe.js"
+  }
+}
